@@ -1,0 +1,14 @@
+name: Nepal Quantum Hub - Validate
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify M.html exists
+        run: test -f M.html && test -f README.md && test -f LICENSE

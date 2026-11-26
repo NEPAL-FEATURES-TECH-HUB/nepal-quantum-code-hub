@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#070d19">
+<title>Nepal Quantum &amp; Code Hub — M.html</title>
+<style>
+:root{
+  --bg:#070d19;
+  --panel:#0e172a;
+  --card:#132038;
+  --border:#1e3254;
+  --accent:#38bdf8;
+  --accent2:#a855f7;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --err:#ef4444;
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(circle at top,#10203c 0%,var(--bg) 65%);
+  color:var(--text);
+  min-height:100vh;
+  padding-bottom:64px;
+}
+header{
+  background:rgba(10,18,34,0.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:10px 14px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.brand{display:flex;align-items:center;gap:8px;}
+.brand h1{font-size:15px;font-weight:800;color:#fff;letter-spacing:.3px;}
+.badge{
+  font-size:10px;
+  font-weight:700;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(56,189,248,0.16);
+  color:var(--accent);
+  border:1px solid rgba(56,189,248,0.35);
+}
+.controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+button,select,input,textarea{
+  font-family:inherit;
+  font-size:12px;
+  color:var(--text);
+  background:#08101e;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+button{
+  padding:6px 10px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all .15s;
+}
+button:hover{border-color:var(--accent);color:#fff;}
+button.primary{background:var(--accent);color:#04101f;border-color:var(--accent);}
+button.purple{background:var(--accent2);color:#fff;border-color:var(--accent2);}
+button.ok{background:var(--ok);color:#041a0b;border-color:var(--ok);}
+button.warn{background:var(--warn);color:#1f1200;border-color:var(--warn);}
+button.danger{background:rgba(239,68,68,0.16);color:#fca5a5;border-color:rgba(239,68,68,0.4);}
+
+.tabs{
+  display:flex;
+  gap:6px;
+  overflow-x:auto;
+  padding:8px 12px;
+  background:#091120;
+  border-bottom:1px solid var(--border);
+}
+.tab-btn{
+  white-space:nowrap;
+  background:#0e172a;
+  color:var(--muted);
+}
+.tab-btn.active{
+  background:var(--accent);
+  color:#04101f;
+  border-color:var(--accent);
+}
+
+.wrap{max-width:1280px;margin:0 auto;padding:12px;display:grid;grid-template-columns:1.2fr 1fr;gap:12px;}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;}}
+
+.panel{
+  background:rgba(14,23,42,0.92);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  box-shadow:0 8px 24px rgba(0,0,0,0.35);
+}
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.panel-head h2{font-size:13.5px;font-weight:800;color:#fff;}
+
+textarea.code{
+  width:100%;
+  min-height:260px;
+  padding:10px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:12px;
+  line-height:1.45;
+  color:#bae6fd;
+  background:#050a14;
+  resize:vertical;
+}
+.out-box{
+  background:#050a14;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;
+  font-size:11.5px;
+  color:#a7f3d0;
+  max-height:240px;
+  overflow:auto;
+  white-space:pre-wrap;
+}
+.telemetry{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-bottom:10px;
+}
+@media(max-width:600px){.telemetry{grid-template-columns:repeat(2,1fr);}}
+.stat{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px;
+}
+.stat .k{font-size:10px;color:var(--muted);text-transform:uppercase;}
+.stat .v{font-size:14px;font-weight:800;color:#fff;margin-top:2px;}
+
+.gate-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;}
+.preset-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.circuit-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  min-height:42px;
+  padding:8px;
+  background:#050a14;
+  border:1px dashed var(--border);
+  border-radius:8px;
+  margin-bottom:10px;
+}
+.op-chip{
+  background:var(--card);
+  border:1px solid var(--accent);
+  color:#e0f2fe;
+  padding:4px 8px;
+  border-radius:6px;
+  font-size:11px;
+  font-family:monospace;
+}
+
+.viz-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+@media(max-width:650px){.viz-row{grid-template-columns:1fr;}}
+canvas{
+  width:100%;
+  background:#050a14;
+  border:1px solid var(--border);
+  border-radius:8px;
+}
+.prob-bar{margin-bottom:6px;}
+.prob-label{display:flex;justify-content:space-between;font-size:11px;font-family:monospace;margin-bottom:2px;}
+.track{height:8px;background:#050a14;border-radius:999px;overflow:hidden;border:1px solid var(--border);}
+.fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width .25s;}
+
+.toast{
+  position:fixed;
+  bottom:16px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#0f172a;
+  color:#fff;
+  border:1px solid var(--accent);
+  padding:8px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s;
+  z-index:999;
+}
+.toast.show{opacity:1;}
+.cert-box{
+  background:linear-gradient(135deg,#0d1b36,#18102e);
+  border:1px solid var(--accent2);
+  border-radius:10px;
+  padding:12px;
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>⚛️</span>
+    <div>
+      <h1 id="uiTitle">Nepal Quantum &amp; Code Hub</h1>
+      <div style="font-size:10px;color:var(--muted);">v7.6 · MIT © 2026 Niraj Mallik (@~Nirajmallikhub)</div>
+    </div>
+    <span class="badge">3-QUBIT QKD + CODE</span>
+  </div>
+  <div class="controls">
+    <button onclick="toggleLang()" id="langBtn">🇳🇵 नेपाली / EN</button>
+    <button onclick="startVoiceCoding()" id="voiceBtn">🎤 Voice</button>
+    <button class="purple" onclick="publishGist()">☁️ Publish Gist</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('quantum',this)">⚛️ Quantum Engine v7.6</button>
+  <button class="tab-btn" onclick="switchTab('code',this)">💻 Code &amp; Mentor</button>
+  <button class="tab-btn" onclick="switchTab('curriculum',this)">📚 Curriculum &amp; Glossary</button>
+  <button class="tab-btn" onclick="switchTab('cert',this)">🎓 Certificate</button>
+</div>
+
+<div id="tab-quantum" class="wrap">
+  <div class="panel">
+    <div class="panel-head">
+      <h2 id="qBuilderTitle">Circuit Builder (3 Qubits: q0, q1, q2)</h2>
+      <div style="display:flex;gap:6px;">
+        <button class="warn" onclick="undoOp()">↩ Undo</button>
+        <button class="danger" onclick="clearCircuit()">Clear</button>
+      </div>
+    </div>
+
+    <div class="preset-grid">
+      <button onclick="loadPreset('bell')">Bell / Entangle</button>
+      <button onclick="loadPreset('teleport')">Teleportation</button>
+      <button onclick="loadPreset('grover')">Grover Search</button>
+      <button onclick="loadPreset('qft')">3-Qubit QFT</button>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:center;">
+      <label style="font-size:11px;color:var(--muted);">Target:
+        <select id="targetQ">
+          <option value="0">q0</option>
+          <option value="1">q1</option>
+          <option value="2">q2</option>
+        </select>
+      </label>
+      <label style="font-size:11px;color:var(--muted);">Control/2nd:
+        <select id="ctrlQ">
+          <option value="1">q1</option>
+          <option value="0">q0</option>
+          <option value="2">q2</option>
+        </select>
+      </label>
+      <label style="font-size:11px;color:var(--muted);">Angle (rad):
+        <input id="angleVal" type="number" step="0.1" value="1.5708" style="width:78px;">
+      </label>
+      <label style="font-size:11px;color:var(--muted);">Noise p:
+        <input id="noiseVal" type="number" step="0.01" min="0" max="0.5" value="0.02" style="width:68px;" onchange="runSim()">
+      </label>
+    </div>
+
+    <div class="gate-grid">
+      <button onclick="addGate('H')">H</button>
+      <button onclick="addGate('X')">X</button>
+      <button onclick="addGate('Y')">Y</button>
+      <button onclick="addGate('Z')">Z</button>
+      <button onclick="addGate('S')">S</button>
+      <button onclick="addGate('T')">T</button>
+      <button onclick="addGate('RX')">RX(θ)</button>
+      <button onclick="addGate('RY')">RY(θ)</button>
+      <button onclick="addGate('RZ')">RZ(θ)</button>
+      <button onclick="addGate('CNOT')">CNOT</button>
+      <button onclick="addGate('CZ')">CZ</button>
+      <button onclick="addGate('SWAP')">SWAP</button>
+      <button onclick="addGate('CCX')">CCX (Toffoli)</button>
+    </div>
+
+    <div class="circuit-list" id="circuitChips"></div>
+
+    <div class="telemetry">
+      <div class="stat"><div class="k">Depth</div><div class="v" id="stDepth">0</div></div>
+      <div class="stat"><div class="k">Gates</div><div class="v" id="stGates">0</div></div>
+      <div class="stat"><div class="k">Entropy S(ρ)</div><div class="v" id="stEntropy">0.000</div></div>
+      <div class="stat"><div class="k">Purity Tr(ρ²)</div><div class="v" id="stPurity">1.000</div></div>
+    </div>
+
+    <div class="viz-row">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Basis Probabilities (|000⟩–|111⟩)</div>
+        <div id="probBars"></div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Bloch Sphere (q0 Projection)</div>
+        <canvas id="blochCanvas" width="240" height="210"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Export: Qiskit 1.x &amp; OpenQASM 3.0</h2>
+      <div style="display:flex;gap:6px;">
+        <button class="primary" onclick="exportQiskit()">Qiskit 1.x</button>
+        <button class="ok" onclick="exportQASM3()">OpenQASM 3.0</button>
+      </div>
+    </div>
+    <textarea id="qExportBox" class="code" spellcheck="false"></textarea>
+    <div style="display:flex;gap:6px;margin-top:8px;">
+      <button onclick="copyExport()">📋 Copy Code</button>
+      <button onclick="downloadExport()">⬇ Download</button>
+    </div>
+  </div>
+</div>
+
+<div id="tab-code" class="wrap" style="display:none;">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Scratchpad &amp; Prompt / Code Editor</h2>
+      <button class="primary" onclick="runSnippet()">▶ Run JS</button>
+    </div>
+    <input id="gistToken" type="password" placeholder="Optional GitHub Token (gist scope) for live Gist push" style="width:100%;margin-bottom:8px;padding:7px 10px;">
+    <textarea id="codeEditor" class="code">// Nepal Quantum & Code Hub Scratchpad
+const qubits = 3;
+const states = 2 ** qubits;
+console.log("3-qubit Hilbert space dimension:", states);
+</textarea>
+    <div id="codeOut" class="out-box" style="margin-top:8px;">Ready.</div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h2>AI Quantum &amp; Code Mentor</h2>
+      <button class="primary" onclick="askMentor()">Ask Mentor</button>
+    </div>
+    <input id="mentorPrompt" placeholder="Ask about superposition, Qiskit 1.x, Grover, or Termux..." style="width:100%;margin-bottom:8px;padding:8px 10px;">
+    <div id="mentorReply" class="out-box">Ask any quantum computing, OpenQASM 3.0, or coding question.</div>
+  </div>
+</div>
+
+<div id="tab-curriculum" class="wrap" style="display:none;">
+  <div class="panel">
+    <div class="panel-head"><h2>Nepali Quantum Curriculum &amp; Notes (Saved)</h2></div>
+    <textarea id="currNotes" class="code" placeholder="Write study notes, circuit observations, or Nepali/English bilingual notes..."></textarea>
+    <button class="ok" style="margin-top:8px;" onclick="saveCurriculum()">💾 Save to localStorage</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Quantum Glossary</h2></div>
+    <div id="glossaryList" style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+      <div class="stat"><div class="k">Superposition</div><div class="v" style="font-size:12px;font-weight:600;">|ψ⟩ = α|0⟩ + β|1⟩ with |α|² + |β|² = 1.</div></div>
+      <div class="stat"><div class="k">Entanglement</div><div class="v" style="font-size:12px;font-weight:600;">Non-classical correlation across multi-qubit states such as |Φ⁺⟩ = (|00⟩+|11⟩)/√2.</div></div>
+      <div class="stat"><div class="k">Depolarizing Noise</div><div class="v" style="font-size:12px;font-weight:600;">Applies random X, Y, or Z errors with probability p per gate step.</div></div>
+      <div class="stat"><div class="k">OpenQASM 3.0</div><div class="v" style="font-size:12px;font-weight:600;">Modern quantum assembly language supporting gates, classical registers, and measurements.</div></div>
+    </div>
+  </div>
+</div>
+
+<div id="tab-cert" class="wrap" style="display:none;">
+  <div class="panel" style="grid-column:1 / -1;">
+    <div class="panel-head"><h2>Quantum Simulation Completion Certificate</h2></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <input id="certName" value="Niraj Mallik" placeholder="Engineer / Student Name" style="flex:1;min-width:200px;padding:8px 10px;">
+      <input id="certTrack" value="Quantum Engine v7.6 — 3-Qubit Circuits & QKD" style="flex:1;min-width:220px;padding:8px 10px;">
+      <button class="purple" onclick="renderCert()">Generate Certificate</button>
+      <button class="ok" onclick="window.print()">🖨 Print / Save PDF</button>
+    </div>
+    <div class="cert-box" id="certPreview">
+      <div style="font-size:11px;color:var(--accent);font-weight:800;">NEPAL QUANTUM &amp; CODE HUB · VERIFIED LOCAL RECORD</div>
+      <div style="font-size:18px;font-weight:800;color:#fff;margin:6px 0;" id="certOutName">Niraj Mallik</div>
+      <div style="font-size:12px;color:var(--text);" id="certOutTrack">Completed Quantum Engine v7.6 — 3-Qubit Circuits &amp; QKD</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;" id="certOutMeta">MIT © 2026 Niraj Mallik (@~Nirajmallikhub)</div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const STORAGE_KEY = "nepal_quantum_code_hub_v76_";
+let lang = localStorage.getItem(STORAGE_KEY+"lang") || "en";
+let circuit = JSON.parse(localStorage.getItem(STORAGE_KEY+"circuit") || '[{"gate":"H","t":0},{"gate":"CNOT","c":0,"t":1}]');
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"), 2400);
+}
+
+function toggleLang(){
+  lang = lang === "en" ? "ne" : "en";
+  localStorage.setItem(STORAGE_KEY+"lang", lang);
+  document.getElementById("uiTitle").textContent = lang === "ne"
+    ? "नेपाल क्वान्टम र कोड हब"
+    : "Nepal Quantum & Code Hub";
+  toast(lang === "ne" ? "नेपाली मोड सक्रिय" : "English mode active");
+}
+
+function switchTab(name, btn){
+  ["quantum","code","curriculum","cert"].forEach(t=>{
+    document.getElementById("tab-"+t).style.display = t === name ? "grid" : "none";
+  });
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+}
+
+// Complex number helpers for 3-qubit statevector (8 amplitudes)
+const cAdd=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const cSub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const cMul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cScale=(a,s)=>[a[0]*s,a[1]*s];
+const cAbs2=a=>a[0]*a[0]+a[1]*a[1];
+
+function initState(){
+  const sv = Array.from({length:8},()=>[0,0]);
+  sv[0] = [1,0];
+  return sv;
+}
+
+function applySingleGate(sv, q, mat){
+  const out = sv.map(x=>[x[0],x[1]]);
+  const step = 1 << (2 - q);
+  for(let i=0;i<8;i++){
+    if((i & step) === 0){
+      const j = i | step;
+      const a0 = sv[i], a1 = sv[j];
+      out[i] = cAdd(cMul(mat[0][0], a0), cMul(mat[0][1], a1));
+      out[j] = cAdd(cMul(mat[1][0], a0), cMul(mat[1][1], a1));
+    }
+  }
+  return out;
+}
+
+function applyControlled(sv, c, t, mat){
+  const out = sv.map(x=>[x[0],x[1]]);
+  const cMask = 1 << (2 - c);
+  const tMask = 1 << (2 - t);
+  for(let i=0;i<8;i++){
+    if((i & cMask) !== 0 && (i & tMask) === 0){
+      const j = i | tMask;
+      const a0 = sv[i], a1 = sv[j];
+      out[i] = cAdd(cMul(mat[0][0], a0), cMul(mat[0][1], a1));
+      out[j] = cAdd(cMul(mat[1][0], a0), cMul(mat[1][1], a1));
+    }
+  }
+  return out;
+}
+
+function applySwap(sv, a, b){
+  const out = sv.map(x=>[x[0],x[1]]);
+  const mA = 1 << (2 - a);
+  const mB = 1 << (2 - b);
+  for(let i=0;i<8;i++){
+    const bitA = (i & mA) !== 0;
+    const bitB = (i & mB) !== 0;
+    if(bitA !== bitB && !bitA){
+      const j = (i ^ mA) ^ mB;
+      out[i] = sv[j];
+      out[j] = sv[i];
+    }
+  }
+  return out;
+}
+
+function applyToffoli(sv, c1, c2, t){
+  const out = sv.map(x=>[x[0],x[1]]);
+  const m1 = 1 << (2 - c1);
+  const m2 = 1 << (2 - c2);
+  const mt = 1 << (2 - t);
+  for(let i=0;i<8;i++){
+    if((i & m1) && (i & m2) && !(i & mt)){
+      const j = i | mt;
+      out[i] = sv[j];
+      out[j] = sv[i];
+    }
+  }
+  return out;
+}
+
+function rotMat(axis, theta){
+  const c = Math.cos(theta/2), s = Math.sin(theta/2);
+  if(axis === "RX") return [[[c,0],[0,-s]],[[0,-s],[c,0]]];
+  if(axis === "RY") return [[[c,0],[-s,0]],[[s,0],[c,0]]];
+  return [[[c,-s],[0,0]],[[0,0],[c,s]]];
+}
+
+const GATES = {
+  H: [[[1/Math.SQRT2,0],[1/Math.SQRT2,0]],[[1/Math.SQRT2,0],[-1/Math.SQRT2,0]]],
+  X: [[[0,0],[1,0]],[[1,0],[0,0]]],
+  Y: [[[0,0],[0,-1]],[[0,1],[0,0]]],
+  Z: [[[1,0],[0,0]],[[0,0],[-1,0]]],
+  S: [[[1,0],[0,0]],[[0,0],[0,1]]],
+  T: [[[1,0],[0,0]],[[0,0],[Math.cos(Math.PI/4),Math.sin(Math.PI/4)]]]
+};
+
+function runSim(){
+  let sv = initState();
+  const noise = Math.max(0, Math.min(0.5, parseFloat(document.getElementById("noiseVal").value) || 0));
+
+  for(const op of circuit){
+    if(op.gate === "CNOT") sv = applyControlled(sv, op.c, op.t, GATES.X);
+    else if(op.gate === "CZ") sv = applyControlled(sv, op.c, op.t, GATES.Z);
+    else if(op.gate === "SWAP") sv = applySwap(sv, op.c, op.t);
+    else if(op.gate === "CCX") sv = applyToffoli(sv, op.c1, op.c2, op.t);
+    else if(["RX","RY","RZ"].includes(op.gate)) sv = applySingleGate(sv, op.t, rotMat(op.gate, op.angle ?? 1.5708));
+    else if(GATES[op.gate]) sv = applySingleGate(sv, op.t, GATES[op.gate]);
+
+    if(noise > 0){
+      const qn = op.t ?? 0;
+      const mix = 1 - noise;
+      sv = sv.map((amp, idx)=>{
+        const flip = idx ^ (1 << (2 - qn));
+        return [amp[0]*mix + sv[flip][0]*noise*0.5, amp[1]*mix + sv[flip][1]*noise*0.5];
+      });
+    }
+  }
+
+  const norm = Math.sqrt(sv.reduce((acc,a)=>acc+cAbs2(a),0)) || 1;
+  sv = sv.map(a=>cScale(a, 1/norm));
+
+  const probs = sv.map(a=>cAbs2(a));
+  let entropy = 0, purity = 0;
+  for(const p of probs){
+    purity += p*p;
+    if(p > 1e-9) entropy -= p * Math.log2(p);
+  }
+
+  document.getElementById("stDepth").textContent = String(circuit.length);
+  document.getElementById("stGates").textContent = String(circuit.length);
+  document.getElementById("stEntropy").textContent = entropy.toFixed(3);
+  document.getElementById("stPurity").textContent = Math.min(1, purity).toFixed(3);
+
+  renderChips();
+  renderProbs(probs);
+  drawBloch(sv);
+  localStorage.setItem(STORAGE_KEY+"circuit", JSON.stringify(circuit));
+}
+
+function addGate(g){
+  const t = parseInt(document.getElementById("targetQ").value, 10);
+  const c = parseInt(document.getElementById("ctrlQ").value, 10);
+  const angle = parseFloat(document.getElementById("angleVal").value) || 0;
+  if(g === "CNOT" || g === "CZ" || g === "SWAP"){
+    circuit.push({gate:g, c: c===t ? (t+1)%3 : c, t});
+  } else if(g === "CCX"){
+    circuit.push({gate:"CCX", c1:0, c2:1, t:2});
+  } else if(["RX","RY","RZ"].includes(g)){
+    circuit.push({gate:g, t, angle});
+  } else {
+    circuit.push({gate:g, t});
+  }
+  runSim();
+}
+
+function undoOp(){
+  circuit.pop();
+  runSim();
+}
+
+function clearCircuit(){
+  circuit = [];
+  runSim();
+}
+
+function loadPreset(name){
+  if(name === "bell") circuit = [{gate:"H",t:0},{gate:"CNOT",c:0,t:1}];
+  if(name === "teleport") circuit = [{gate:"H",t:1},{gate:"CNOT",c:1,t:2},{gate:"H",t:0},{gate:"CNOT",c:0,t:1}];
+  if(name === "grover") circuit = [{gate:"H",t:0},{gate:"H",t:1},{gate:"H",t:2},{gate:"CZ",c:1,t:2},{gate:"H",t:2}];
+  if(name === "qft") circuit = [{gate:"H",t:0},{gate:"RZ",t:0,angle:1.5708},{gate:"H",t:1},{gate:"RZ",t:1,angle:0.7854},{gate:"H",t:2}];
+  runSim();
+  toast("Preset loaded: " + name.toUpperCase());
+}
+
+function renderChips(){
+  const box = document.getElementById("circuitChips");
+  if(!circuit.length){
+    box.innerHTML = '<span style="font-size:11px;color:var(--muted);">Empty circuit — select a gate or preset above.</span>';
+    return;
+  }
+  box.innerHTML = circuit.map((op,i)=>{
+    let lbl = op.gate;
+    if(["CNOT","CZ","SWAP"].includes(op.gate)) lbl += `(q${op.c}→q${op.t})`;
+    else if(op.gate === "CCX") lbl = `CCX(q${op.c1},q${op.c2}→q${op.t})`; else if(op.angle !== undefined) lbl += `(q${op.t},${op.angle.toFixed(2)})`; else lbl += `(q${op.t})`;
+    return `<span class="op-chip">#${i+1}${lbl}</span>`;
+  }).join("");
+}
+
+function renderProbs(probs){
+  const box = document.getElementById("probBars");
+  box.innerHTML = probs.map((p,i)=>{
+    const bits = i.toString(2).padStart(3,"0");
+    const pct = (p*100).toFixed(1);
+    return `<div class="prob-bar">
+      <div class="prob-label"><span>|${bits}⟩</span><span>${pct}%</span></div>
+      <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join("");
+}
+
+function drawBloch(sv){
+  const canvas = document.getElementById("blochCanvas");
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height, cx = w/2, cy = h/2, r = 72;
+  ctx.clearRect(0,0,w,h);
+
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI*2);
+  ctx.stroke();
+
+  ctx.strokeStyle = "#1e293b";
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, r, r*0.32, 0, 0, Math.PI*2);
+  ctx.stroke();
+
+  let p0=0, p1=0;
+  for(let i=0;i<8;i++){
+    if((i & 4) === 0) p0 += cAbs2(sv[i]);
+    else p1 += cAbs2(sv[i]);
+  }
+  const z = Math.max(-1, Math.min(1, p0 - p1));
+  const x = Math.sin(Math.acos(z)) * 0.8;
+  const vx = cx + x*r;
+  const vy = cy - z*r;
+
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(vx, vy);
+  ctx.stroke();
+
+  ctx.fillStyle = "#a855f7";
+  ctx.beginPath();
+  ctx.arc(vx, vy, 5, 0, Math.PI*2);
+  ctx.fill();
+
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "11px monospace";
+  ctx.fillText("|0⟩", cx-10, cy-r-6);
+  ctx.fillText("|1⟩", cx-10, cy+r+14);
+}
+
+function exportQiskit(){
+  const lines = [
+    "from qiskit import QuantumCircuit",
+    "",
+    "qc = QuantumCircuit(3, 3)"
+  ];
+  for(const op of circuit){
+    if(op.gate === "CNOT") lines.push(`qc.cx(${op.c}, ${op.t})`); else if(op.gate === "CZ") lines.push(`qc.cz(${op.c}, ${op.t})`); else if(op.gate === "SWAP") lines.push(`qc.swap(${op.c}, ${op.t})`); else if(op.gate === "CCX") lines.push(`qc.ccx(${op.c1}, ${op.c2},${op.t})`);
+    else if(op.gate === "RX") lines.push(`qc.rx(${op.angle},${op.t})`);
+    else if(op.gate === "RY") lines.push(`qc.ry(${op.angle},${op.t})`);
+    else if(op.gate === "RZ") lines.push(`qc.rz(${op.angle},${op.t})`);
+    else lines.push(`qc.${op.gate.toLowerCase()}(${op.t})`);
+  }
+  lines.push("qc.measure([0, 1, 2], [0, 1, 2])");
+  document.getElementById("qExportBox").value = lines.join("\n");
+  toast("Qiskit 1.x code generated");
+}
+
+function exportQASM3(){
+  const lines = [
+    "OPENQASM 3.0;",
+    'include "stdgates.inc";',
+    "qubit[3] q;",
+    "bit[3] c;"
+  ];
+  for(const op of circuit){
+    if(op.gate === "CNOT") lines.push(`cx q[${op.c}], q[${op.t}];`);
+    else if(op.gate === "CZ") lines.push(`cz q[${op.c}], q[${op.t}];`);
+    else if(op.gate === "SWAP") lines.push(`swap q[${op.c}], q[${op.t}];`);
+    else if(op.gate === "CCX") lines.push(`ccx q[${op.c1}], q[${op.c2}], q[${op.t}];`);
+    else if(op.gate === "RX") lines.push(`rx(${op.angle}) q[${op.t}];`);
+    else if(op.gate === "RY") lines.push(`ry(${op.angle}) q[${op.t}];`);
+    else if(op.gate === "RZ") lines.push(`rz(${op.angle}) q[${op.t}];`);
+    else lines.push(`${op.gate.toLowerCase()} q[${op.t}];`);
+  }
+  lines.push("c = measure q;");
+  document.getElementById("qExportBox").value = lines.join("\n");
+  toast("OpenQASM 3.0 code generated");
+}
+
+function copyExport(){
+  const txt = document.getElementById("qExportBox").value;
+  navigator.clipboard?.writeText(txt);
+  toast("Copied to clipboard");
+}
+
+function downloadExport(){
+  const txt = document.getElementById("qExportBox").value || "// Empty";
+  const blob = new Blob([txt], {type:"text/plain"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "quantum_circuit_v76.txt";
+  a.click();
+}
+
+function runSnippet(){
+  const code = document.getElementById("codeEditor").value;
+  const out = document.getElementById("codeOut");
+  const logs = [];
+  const origLog = console.log;
+  console.log = (...args)=>logs.push(args.join(" "));
+  try{
+    const res = eval(code);
+    if(res !== undefined) logs.push("=> " + String(res));
+    out.textContent = logs.join("\n") || "Executed (no output).";
+  } catch(e){
+    out.textContent = "Error: " + e.message;
+  } finally{
+    console.log = origLog;
+  }
+}
+
+function askMentor(){
+  const q = document.getElementById("mentorPrompt").value.trim().toLowerCase();
+  const box = document.getElementById("mentorReply");
+  if(!q){ box.textContent = "Type a question first."; return; }
+  if(q.includes("grover")) box.textContent = "Grover's algorithm amplifies marked basis states using phase oracle + diffusion in O(√N) steps.";
+  else if(q.includes("qkd") || q.includes("bb84") || q.includes("quantum")) box.textContent = "Quantum key distribution uses non-orthogonal qubit states so eavesdropping perturbs measurement outcomes and raises QBER.";
+  else if(q.includes("termux")) box.textContent = "In Termux, serve M.html locally via `python3 -m http.server 8158` and open http://localhost:8158/M.html.";
+  else box.textContent = "Tip: Combine Hadamard (H) with controlled gates (CNOT, CZ, CCX) to create superposition and entanglement, then export to Qiskit 1.x or OpenQASM 3.0.";
+}
+
+function startVoiceCoding(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ toast("Voice recognition not supported in this browser"); return; }
+  const rec = new SR();
+  rec.lang = lang === "ne" ? "ne-NP" : "en-US";
+  rec.onresult = (e)=>{
+    const spoken = e.results[0][0].transcript;
+    document.getElementById("codeEditor").value += "\n// Voice: " + spoken;
+    toast("Captured: " + spoken);
+  };
+  rec.start();
+  toast("Listening...");
+}
+
+async function publishGist(){
+  const token = document.getElementById("gistToken").value.trim();
+  const content = document.getElementById("qExportBox").value || document.getElementById("codeEditor").value;
+  if(!token){
+    toast("Add a GitHub Gist token in Code tab to push live Gist");
+    return;
+  }
+  const resp = await fetch("https://api.github.com/gists", {
+    method:"POST",
+    headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},
+    body:JSON.stringify({
+      description:"Published from Nepal Quantum & Code Hub (M.html)",
+      public:true,
+      files:{"nepal_quantum_hub.txt":{content}}
+    })
+  });
+  const data = await resp.json();
+  toast(data.html_url ? "Gist published: " + data.html_url : "Gist publish failed");
+}
+
+function saveCurriculum(){
+  localStorage.setItem(STORAGE_KEY+"notes", document.getElementById("currNotes").value);
+  toast("Curriculum notes saved");
+}
+
+function renderCert(){
+  document.getElementById("certOutName").textContent = document.getElementById("certName").value || "Niraj Mallik";
+  document.getElementById("certOutTrack").textContent = "Completed: " + (document.getElementById("certTrack").value || "Quantum Engine v7.6");
+  document.getElementById("certOutMeta").textContent = "Issued " + new Date().toLocaleDateString() + " · MIT © 2026 Niraj Mallik (@~Nirajmallikhub)";
+  toast("Certificate updated");
+}
+
+document.getElementById("currNotes").value = localStorage.getItem(STORAGE_KEY+"notes") || "";
+if(lang === "ne") document.getElementById("uiTitle").textContent = "नेपाल क्वान्टम र कोड हब";
+runSim();
+exportQiskit();
+</script>
+</body>
+</html>
