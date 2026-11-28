@@ -48,11 +48,11 @@ It is an **educational studio**, not a hardware backend and not a production cry
 
 | | |
 | --- | --- |
+| Source, available now | [`M.html`](https://github.com/NEPAL-FEATURES-TECH-HUB/nepal-quantum-code-hub/blob/main/M.html) |
 | Project site | https://nepal-features-tech-hub.github.io/nepal-quantum-code-hub/ |
 | App | https://nepal-features-tech-hub.github.io/nepal-quantum-code-hub/M.html |
-| Source | [`M.html`](M.html) |
 
-The Pages site is rebuilt from `main` by [`.github/workflows/pages.yml`](.github/workflows/pages.yml). Nothing is minified or rewritten.
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes those Pages URLs from `main` with no bundler and no minification. The site appears after a repository admin sets **Settings → Pages → Build and deployment → Source** to **GitHub Actions** and approves the first workflow run.
 
 ## Features
 
@@ -211,7 +211,7 @@ The title badge mentions QKD because the curriculum and mentor notes discuss it.
 
 ## Deploy
 
-The repository is public and MIT-licensed. GitHub Pages publishes the static files on every push to `main`.
+The repository is public and MIT-licensed. After Pages is set to **GitHub Actions**, each push to `main` publishes the static files.
 
 Hosted URLs:
 
