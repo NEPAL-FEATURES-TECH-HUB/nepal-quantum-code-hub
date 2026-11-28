@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d19">
+  <meta name="description" content="Nepal Quantum & Code Hub is a zero-dependency, MIT-licensed 3-qubit circuit studio with Qiskit 1.x and OpenQASM 3.0 export.">
+  <title>Nepal Quantum &amp; Code Hub</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --panel: #0e172a;
+      --card: #132038;
+      --border: #1e3254;
+      --accent: #38bdf8;
+      --accent2: #a855f7;
+      --ok: #22c55e;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #10203c 0%, var(--bg) 62%);
+    }
+    a { color: var(--accent); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 64px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, .35);
+      background: rgba(56, 189, 248, .12);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.05; margin: 16px 0 8px; }
+    .lede { font-size: 18px; line-height: 1.55; max-width: 68ch; color: #dbe7f5; }
+    .ne { color: var(--muted); margin-top: 10px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+    }
+    .btn.primary { background: var(--accent); color: #04101f; border-color: var(--accent); }
+    .btn.ghost { color: var(--text); background: #08101e; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+    .card {
+      background: rgba(14, 23, 42, .92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .card h2 { font-size: 15px; margin: 0 0 6px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+    footer { margin-top: 36px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">OPEN SOURCE · MIT · v7.6</span>
+    <h1>Nepal Quantum &amp; Code Hub</h1>
+    <p class="lede">A single HTML file for learning 3-qubit circuits. No install, no account, no analytics. Export what you build to Qiskit 1.x or OpenQASM 3.0.</p>
+    <p class="ne">नेपालका क्वान्टम इन्जिनियर र विद्यार्थीहरूका लागि शून्य-निर्भरता क्वान्टम सर्किट स्टुडियो।</p>
+    <div class="actions">
+      <a class="btn primary" href="M.html">Launch Quantum Engine</a>
+      <a class="btn ghost" href="https://github.com/NEPAL-FEATURES-TECH-HUB/nepal-quantum-code-hub">View source on GitHub</a>
+      <a class="btn ghost" href="README.md">Read the docs</a>
+    </div>
+    <section class="grid" aria-label="Project highlights">
+      <article class="card">
+        <h2>13 gates, 3 qubits</h2>
+        <p>H, X, Y, Z, S, T, rotations, CNOT, CZ, SWAP, and Toffoli, with Bell, teleport, Grover, and QFT sketches.</p>
+      </article>
+      <article class="card">
+        <h2>Export, don’t lock in</h2>
+        <p>Copy a Qiskit 1.x circuit or OpenQASM 3.0 from the same builder. The engine stays in the browser.</p>
+      </article>
+      <article class="card">
+        <h2>Honest scope</h2>
+        <p>An educational studio. Not a hardware backend, not a QKD implementation, and not an accredited certificate.</p>
+      </article>
+    </section>
+    <footer>
+      MIT © 2026 Niraj Mallik ·
+      <a href="https://github.com/nirajmallik143-hub">@nirajmallik143-hub</a>
+      · <a href="LICENSE">License</a>
+      · <a href="README.md#security">Security</a>
+    </footer>
+  </main>
+</body>
+</html>
